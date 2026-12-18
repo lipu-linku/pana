@@ -1,11 +1,5 @@
 {
-  "hostname": "selo.pona.la",
-  "title": "pona.la: a starter for Toki Pona sites",
-  "description": "Start modifying this page to your needs!",
+  "hostname": "pana.linku.la",
   "url_goatcounter": "https://selo-pona-la.goatcounter.com",
-  "url_github": "https://github.com/pona-la/selo.pona.la/",
-
-  "use_navbar": false,
-  "use_socials": true,
-  "use_language_toggle": false
+  "url_github": "https://github.com/lipu-linku/pana/"
 }

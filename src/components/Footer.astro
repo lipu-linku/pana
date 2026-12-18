@@ -1,0 +1,38 @@
+---
+import config from "@/config.json";
+---
+
+<footer>
+    {Astro.currentLocale === "tok" ? (
+        <>
+            <a href="https://github.com/lipu-linku">kulupu Linku</a> li pali e
+            lipu ni.
+            <br />
+            toki ilo li lon ilo <a href={config.url_github}>Kita</a>.
+        </>
+    ) : (
+        <>
+            A project from{" "}
+            <a href="https://github.com/lipu-linku">kulupu Linku</a>.
+            <br />
+            Source code is available on <a href={config.url_github}>GitHub</a>.
+        </>
+    )}
+</footer>
+
+<style>
+    footer {
+        max-width: 850px;
+        text-align: center;
+        border-top: 5px dotted var(--accent);
+        padding: 20px 0;
+        margin: auto;
+        margin-bottom: 100px;
+        color: var(--grey);
+    }
+    a {
+        display: inline-block;
+        text-decoration: auto;
+        font-weight: initial;
+    }
+</style>

@@ -1,0 +1,36 @@
+---
+import config from "@/config.json";
+import LanguageToggle from "./LanguageToggle.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+const homeUrl = Astro.currentLocale === "tok" ? "/tok/" : "/";
+const is404 = Astro.routePattern === "/404";
+---
+
+<header>
+    <a href={homeUrl}>
+        <img alt={config.hostname} src="/header.svg" />
+    </a>
+    {!is404 && <LanguageToggle />}
+    <ThemeToggle />
+</header>
+
+<style>
+    header {
+        position: relative;
+        max-width: 850px;
+        text-align: center;
+        border-bottom: 5px dotted var(--accent);
+        padding: 20px 0;
+        margin: auto;
+        margin-top: 10px;
+    }
+    img {
+        max-width: 100%;
+        max-height: 150px;
+    }
+    a {
+        display: block;
+        text-decoration: none;
+    }
+</style>

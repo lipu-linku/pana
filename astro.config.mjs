@@ -1,8 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import { config } from "selo-components/config";
+import config from "./src/config.json" with { type: "json" };
 
 const deploy = import.meta.env.PROD
   ? { site: `https://${config.hostname}/` }
@@ -11,7 +10,8 @@ const deploy = import.meta.env.PROD
 // https://astro.build/config
 export default defineConfig({
   ...deploy,
-  integrations: [mdx(), sitemap()],
+  integrations: [sitemap()],
+  i18n: { locales: ["en", "tok"], defaultLocale: "en" },
   redirects: {
     "/en/": {
       status: 301,
