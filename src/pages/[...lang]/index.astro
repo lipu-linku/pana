@@ -6,21 +6,44 @@ export const getStaticPaths = () => localePaths;
 
 const t = {
     en: {
-        description: "Start modifying this page to your needs!",
-        greeting: "hello!",
+        heading: "Contribute new data to sona Linku!",
+        description:
+            "Contribute new sandbox words, glyphs, and fonts to sona Linku.",
         word: "Add a sandbox word",
     },
     tok: {
-        description: "o ante e lipu ni!",
-        greeting: "toki!",
+        heading: "o pana e ijo sin tawa sona Linku!",
+        description: "lipu ni la sina ken pana e ijo sin tawa sona Linku.",
         word: "mi wile pana e nimi sin",
     },
 }[Astro.currentLocale as Locale];
 ---
 
-<Layout title="pana" description={t.description}>
-    <p>{t.greeting}</p>
-    <a href={Astro.currentLocale === "tok" ? "/tok/word/" : "/word/"}>
-        {t.word}
-    </a>
+<Layout title="pana" heading={t.heading} description={t.description}>
+    {Astro.currentLocale === "tok" ? (
+        <>
+            <p>
+                sina wile pana e ijo sin tawa{" "}
+                <a href="https://github.com/lipu-linku/sona">sona Linku</a> la o
+                kepeken nasin wan anpa. kulupu pali li lukin e pana sina li kama
+                e ona lon sona Linku.
+            </p>
+        </>
+    ) : (
+        <>
+            <p>
+                Want to contribute data to{" "}
+                <a href="https://github.com/lipu-linku/sona">sona Linku</a>?
+                Submit a form below, and we will review and add your data to
+                sona Linku.
+            </p>
+        </>
+    )}
+    <ul>
+        <li>
+            <a href={Astro.currentLocale === "tok" ? "/tok/word/" : "/word/"}>
+                {t.word}
+            </a>
+        </li>
+    </ul>
 </Layout>

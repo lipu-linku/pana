@@ -6,9 +6,10 @@ import Header from "./Header.astro";
 
 interface Props {
     title: string;
+    heading?: string;
     description: string;
 }
-const { title, description } = Astro.props;
+const { title, heading = title, description } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL("/logo.png", Astro.site);
@@ -62,7 +63,7 @@ const socialImageURL = new URL("/logo.png", Astro.site);
     <body>
         <Header />
         <main>
-            <h1>{title}</h1>
+            <h1>{heading}</h1>
             <article>
                 <slot />
             </article>
