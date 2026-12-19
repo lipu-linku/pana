@@ -37,7 +37,10 @@ export async function openPullRequest(pr: PullRequest) {
     title: pr.title,
     head: pr.branch,
     base: "main",
-    body: "Automatically generated from submission form.",
+    body:
+      "Automatically generated from submission form.\n\n```\n" +
+      pr.content +
+      "\n```",
   });
 
   return data.html_url;
