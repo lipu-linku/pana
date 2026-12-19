@@ -7,8 +7,8 @@
     --txt: #111;
     --grey: #666;
     --grey-1: #bbb;
-    --accent: #9141ac;
-    --accent-1: #4d2a68;
+    --accent: oklch(0.6 0.2 35);
+    --accent-1: oklch(0.4 0.1 35);
 }
 .dark {
     --bg: #121212;
@@ -18,8 +18,8 @@
     --txt: #dbdbdb;
     --grey: #999;
     --grey-1: #666;
-    --accent: #dc8add;
-    --accent-1: #f1b3f2;
+    --accent: oklch(0.7 0.18 35);
+    --accent-1: oklch(0.8 0.1 35);
 }
 
 body {

@@ -1,5 +1,6 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, envField } from "astro/config";
+import cloudflare from "@astrojs/cloudflare";
 import sitemap from "@astrojs/sitemap";
 import config from "./src/config.json" with { type: "json" };
 
@@ -10,7 +11,18 @@ const deploy = import.meta.env.PROD
 // https://astro.build/config
 export default defineConfig({
   ...deploy,
+  adapter: cloudflare({ imageService: "passthrough" }),
+  session: false,
   integrations: [sitemap()],
+  env: {
+    schema: {
+      GITHUB_TOKEN: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
+    },
+  },
   i18n: { locales: ["en", "tok"], defaultLocale: "en" },
   redirects: {
     "/en/": {

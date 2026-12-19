@@ -8,14 +8,19 @@ const t = {
     en: {
         description: "Start modifying this page to your needs!",
         greeting: "hello!",
+        word: "Add a sandbox word",
     },
     tok: {
         description: "o ante e lipu ni!",
         greeting: "toki!",
+        word: "mi wile pana e nimi sin",
     },
 }[Astro.currentLocale as Locale];
 ---
 
 <Layout title="pana" description={t.description}>
     <p>{t.greeting}</p>
+    <a href={Astro.currentLocale === "tok" ? "/tok/word/" : "/word/"}>
+        {t.word}
+    </a>
 </Layout>

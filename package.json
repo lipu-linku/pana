@@ -9,7 +9,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.2.4"
+    "@kulupu-linku/sona": "^2.1.3",
+    "@octokit/rest": "^22.0.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "cf": "^1.2.0"
   }
 }

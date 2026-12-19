@@ -1,0 +1,226 @@
+---
+import Field from "@/components/Field.astro";
+import Layout from "@/components/Layout.astro";
+import { localePaths, type Locale } from "@/i18n";
+
+export const getStaticPaths = () => localePaths;
+
+const t = {
+    en: {
+        title: "Add a sandbox word",
+        submittedBy: "Submitted by",
+        word: "Word",
+        definition: "Definition",
+        author: "Creators",
+        date: "Date coined",
+        dateExample: "2021, 2021-07, or 2021-07-18",
+        sourceLanguage: "Source language",
+        etymology: "Etymology",
+        authorSource: "Link to where it was coined",
+        authorVerbatim: "Creator's original definition",
+        seeAlso: "Related words",
+        commentary: "Commentary",
+        submit: "Submit word",
+        success: "Your word will be reviewed by volunteers!",
+        dryRun: "Dry run: no pull request was opened.",
+        error: "Your word was not submitted.",
+    },
+    tok: {
+        title: "o pana e nimi sin",
+        submittedBy: "nimi sina",
+        word: "nimi sin",
+        definition: "kon nimi li seme? (o toki Inli)",
+        author: "seme li pali e nimi?",
+        date: "tenpo pali",
+        dateExample: "2021 anu 2021-07 anu 2021-07-18",
+        sourceLanguage: "toki mama (o toki Inli)",
+        etymology: "tan (o toki Inli)",
+        authorSource: "tan pi toki pali nanpa wan",
+        authorVerbatim: "toki pali nanpa wan",
+        seeAlso: "nimi poka",
+        commentary: "sona poka (o toki Inli)",
+        submit: "o pana",
+        success: "tenpo poka la kulupu Linku li lukin e nimi sina!",
+        dryRun: "mi pana ala e nimi sina tawa poki.",
+        error: "pakala li lon.",
+    },
+}[Astro.currentLocale as Locale];
+---
+
+<Layout title={t.title} description={t.title}>
+    <form id="form" action="/api/submit" method="post">
+        <div class="row">
+            <Field
+                name="submitted_by"
+                label={t.submittedBy}
+                placeholder="ilo Tani"
+                required
+            />
+        </div>
+        <div class="row">
+            <Field
+                name="word"
+                label={t.word}
+                placeholder="lipasa"
+                pattern="[A-Za-z]+"
+                required
+            />
+            <Field
+                name="definition"
+                label={t.definition}
+                placeholder="gobbledegook, thingimabob"
+                required
+            />
+        </div>
+        <div class="row">
+            <Field
+                name="author"
+                label={t.author}
+                placeholder="kala Asi"
+                required
+            />
+            <Field
+                name="creation_date"
+                label={t.date}
+                placeholder={t.dateExample}
+                pattern="20\d\d(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?"
+                required
+            />
+        </div>
+        <div class="row">
+            <Field
+                name="source_language"
+                label={t.sourceLanguage}
+                placeholder="Japanese"
+                required
+            />
+            <Field
+                name="etymology"
+                label={t.etymology}
+                placeholder="夢 (yume): Japanese, dream"
+            />
+        </div>
+        <div class="row">
+            <Field
+                name="author_source"
+                label={t.authorSource}
+                type="url"
+                placeholder="https://discord.com/channels/…"
+            />
+            <Field name="see_also" label={t.seeAlso} placeholder="sona, nasa" />
+        </div>
+        <div class="row">
+            <Field
+                name="author_verbatim"
+                label={t.authorVerbatim}
+                placeholder="lipasa is my personal nimi sin for gobbledegooks and thingimabobs"
+                multiline
+            />
+        </div>
+        <div class="row">
+            <Field name="commentary" label={t.commentary} multiline />
+        </div>
+        <button>{t.submit}</button>
+    </form>
+
+    <div id="result" role="status">
+        <p data-result="url" hidden>
+            {t.success} <a></a>
+        </p>
+        <div data-result="dryRun" hidden>
+            <p>{t.dryRun}</p>
+            <pre></pre>
+        </div>
+        <div data-result="error" hidden>
+            <p>{t.error}</p>
+            <pre></pre>
+        </div>
+    </div>
+</Layout>
+
+<style>
+    form {
+        text-align: start;
+    }
+    .row {
+        display: flex;
+    }
+    .row:first-child > :global(label) {
+        border-radius: 1rem 1rem 0 0;
+    }
+    .row:last-of-type > :global(label) {
+        border-radius: 0 0 1rem 1rem;
+    }
+    button {
+        display: block;
+        margin: 1rem auto;
+        padding: 1rem;
+        border: 1px solid var(--grey-1);
+        border-radius: 1rem;
+        background: none;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: var(--bg-1);
+    }
+    button:disabled {
+        background-color: var(--grey-1);
+        cursor: progress;
+    }
+    #result {
+        text-align: center;
+    }
+    pre {
+        padding: 1rem;
+        border-radius: 1rem;
+        background-color: var(--bg-1);
+        text-align: start;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    @media (max-width: 500px) {
+        .row {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<script>
+    type Result = { url?: string; dryRun?: string; error?: string };
+
+    const form = document.querySelector<HTMLFormElement>("#form")!;
+    const button = form.querySelector("button")!;
+    const outputs = document.querySelectorAll<HTMLElement>("[data-result]");
+
+    function show(result: Result) {
+        for (const output of outputs) {
+            const value = result[output.dataset.result as keyof Result];
+            output.hidden = value === undefined;
+            if (value === undefined) continue;
+
+            const target = output.querySelector("a, pre")!;
+            target.textContent = value;
+            if (target instanceof HTMLAnchorElement) target.href = value;
+        }
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+            });
+            const result: Result = await response.json();
+            show(result);
+            if (result.url) form.reset();
+        } catch (error) {
+            show({ error: String(error) });
+        } finally {
+            button.disabled = false;
+        }
+    });
+</script>
